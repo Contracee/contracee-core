@@ -1,0 +1,56 @@
+{
+  "name": "@contrace/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for Contrace API - Stellar/Soroban smart contract analytics",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc --project tsconfig.cjs.json",
+    "build:esm": "tsc --project tsconfig.esm.json",
+    "build:types": "tsc --project tsconfig.types.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts,.tsx",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "eslint": "^8.56.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0",
+    "esbuild": "^0.19.11"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "blockchain",
+    "smart-contracts",
+    "analytics",
+    "api",
+    "sdk",
+    "typescript"
+  ],
+  "author": "Contrace Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/contrace/contrace-core",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/contrace/contrace-core/issues"
+  },
+  "homepage": "https://github.com/contrace/contrace-core#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

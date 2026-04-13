@@ -1,0 +1,29 @@
+{
+  "name": "@contrace/indexer",
+  "version": "0.1.0",
+  "description": "Stellar/Soroban chain data indexer for Contrace",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "migrate": "node dist/migrate.js"
+  },
+  "dependencies": {
+    "soroban-client": "^2.0.0",
+    "pg": "^8.11.3",
+    "dotenv": "^16.4.1",
+    "axios": "^1.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/pg": "^8.10.9",
+    "eslint": "^8.56.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

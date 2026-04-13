@@ -1,0 +1,23 @@
+[package]
+name = "contrace-tracer"
+version = "0.1.0"
+edition = "2021"
+description = "Contrace Tracer - On-chain registry for Soroban smart contracts"
+authors = ["Contrace Team"]
+license = "MIT"
+repository = "https://github.com/contrace/contrace-core"
+homepage = "https://contrace.io"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "20.0.0"
+soroban-token-sdk = "20.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "20.0.0", features = ["testutils"] }
+soroban-token-sdk = { version = "20.0.0", features = ["testutils"] }
+
+[features]
+testutils = ["soroban-sdk/testutils", "soroban-token-sdk/testutils"]

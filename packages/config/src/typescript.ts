@@ -1,0 +1,22 @@
+export const baseTsConfig = {
+  compilerOptions: {
+    target: 'ES2022',
+    lib: ['ES2022'],
+    module: 'ESNext',
+    moduleResolution: 'bundler',
+    allowImportingTsExtensions: true,
+    strict: true,
+    noEmit: true,
+    esModuleInterop: true,
+    allowSyntheticDefaultImports: true,
+    forceConsistentCasingInFileNames: true,
+    skipLibCheck: true,
+    incremental: true,
+    declaration: true,
+    declarationMap: true,
+    composite: true,
+    resolveJsonModule: true,
+  },
+  include: ['src/**/*'],
+  exclude: ['node_modules', 'dist', 'build', '.next', 'coverage'],
+}
