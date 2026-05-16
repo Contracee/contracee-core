@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: contrace-postgres
+    environment:
+      POSTGRES_DB: contrace
+      POSTGRES_USER: contrace
+      POSTGRES_PASSWORD: contrace_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contrace"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: contrace-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      target: api
+    container_name: contrace-api
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://contrace:contrace_password@postgres:5432/contrace
+      REDIS_URL: redis://redis:6379
+      STELLAR_NETWORK: testnet
+      NODE_ENV: production
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    container_name: contrace-web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      NEXT_PUBLIC_STELLAR_NETWORK: testnet
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  indexer:
+    build:
+      context: .
+      target: api
+    container_name: contrace-indexer
+    environment:
+      DATABASE_URL: postgresql://contrace:contrace_password@postgres:5432/contrace
+      REDIS_URL: redis://redis:6379
+      STELLAR_NETWORK: testnet
+      NODE_ENV: production
+      INDEXER_POLL_INTERVAL_MS: 5000
+      INDEXER_BATCH_SIZE: 100
+    command: ["node", "packages/indexer/dist/index.js"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
