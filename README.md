@@ -1,5 +1,11 @@
 # Contrace - Smart Contract Analytics for Stellar
 
+[![CI](https://github.com/Contracee/contracee-core/workflows/CI/badge.svg)](https://github.com/Contracee/contracee-core/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/node/v/contracee-core)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
+[![Stellar](https://img.shields.io/badge/Stellar-Soroban-purple)](https://www.stellar.org/)
+
 Contrace is a production-grade smart contract analytics and monitoring platform for the Stellar blockchain, specifically designed for Soroban smart contracts. It provides real-time monitoring, advanced analytics, and comprehensive developer tools for Stellar blockchain development.
 
 ## Architecture Overview
